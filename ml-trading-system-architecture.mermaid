@@ -1,0 +1,95 @@
+flowchart TB
+
+    subgraph L1["LAYER 1 · DATA & FEATURE ENGINEERING"]
+        direction LR
+        MD["Market Data\n(prices, order book,\nvolume, ticks)"]
+        AD["Alternative Data\n(news, sentiment,\nmacro, on-chain)"]
+        ING["Stream Ingestion\n(Kafka / Redpanda)"]
+        CLEAN["Cleaning & Validation\n(outliers, gaps,\ncorporate actions)"]
+        TSDB[("Time-Series Store\n(kdb+ / InfluxDB /\nTimescaleDB)")]
+        FE["Feature Engineering\n(returns, volatility,\ntechnicals, NLP embeddings)"]
+        FS[("Feature Store")]
+        MD --> ING
+        AD --> ING
+        ING --> CLEAN --> TSDB --> FE --> FS
+    end
+
+    subgraph L2["LAYER 2 · UNSUPERVISED — UNDERSTAND THE MARKET"]
+        direction LR
+        REG["Regime Detection\n(HMM / GMM / k-means)\n→ trending, choppy, high-vol"]
+        DIM["Dimensionality Reduction\n(PCA / autoencoders)\n→ latent factors"]
+        ANOM["Anomaly Detection\n(isolation forest / AE\nreconstruction error)"]
+    end
+
+    subgraph L3["LAYER 3 · SUPERVISED — PREDICT"]
+        direction LR
+        GBM["Gradient Boosting\n(XGBoost / LightGBM)\nreturn & direction prob."]
+        SEQ["Sequence Models\n(LSTM / Transformer)\nmulti-horizon forecasts"]
+        VOL["Volatility Models\n(GARCH-ML hybrids)"]
+        ENS["Ensemble & Calibration\n(stacking, per-regime models,\nconfidence scores)"]
+        GBM --> ENS
+        SEQ --> ENS
+        VOL --> ENS
+    end
+
+    subgraph L4["LAYER 4 · REINFORCEMENT LEARNING — DECIDE"]
+        direction LR
+        STATE["State Builder\npredictions + regime +\nportfolio + costs"]
+        AGENT["RL Agent\n(PPO / SAC / DQN)\nposition sizing, entry/exit"]
+        SIM["Market Simulator\n(backtest env, slippage,\nimpact model)"]
+        RWD["Reward Function\nrisk-adjusted return\n(Sharpe − drawdown penalty)"]
+        STATE --> AGENT
+        AGENT <-->|"train in sim"| SIM
+        SIM --> RWD --> AGENT
+    end
+
+    subgraph L5["LAYER 5 · RISK & EXECUTION (RULE-BASED, FINAL AUTHORITY)"]
+        direction LR
+        RISK["Risk Engine\nposition limits, stop-loss,\nexposure caps, kill switch"]
+        OMS["Order Management\nSystem (OMS)"]
+        EXEC["Execution Engine\n(smart order routing,\nTWAP / VWAP)"]
+        BROKER["Broker / Exchange\nAPIs"]
+        RISK --> OMS --> EXEC --> BROKER
+    end
+
+    subgraph MON["MONITORING & RETRAINING LOOP"]
+        direction LR
+        LOG["Trade & Decision Logs\n(P&L attribution)"]
+        DRIFT["Model Drift Detection\n(feature & performance decay)"]
+        RETRAIN["Retraining Pipeline\nwalk-forward validation,\nsupervised: weekly\nRL: continuous in sim"]
+        REGMOD[("Model Registry\n(MLflow, versioned,\nshadow → canary → live)")]
+        LOG --> DRIFT --> RETRAIN --> REGMOD
+    end
+
+    %% Cross-layer flow
+    FS --> REG
+    FS --> DIM
+    FS --> ANOM
+    FS --> GBM
+    FS --> SEQ
+    FS --> VOL
+    REG -->|"regime labels\nas features"| ENS
+    DIM -->|"latent factors"| GBM
+    ANOM -->|"halt / de-risk signal"| RISK
+    ENS -->|"predictions +\nconfidence"| STATE
+    REG -->|"current regime"| STATE
+    AGENT -->|"proposed orders"| RISK
+    BROKER -->|"fills & market\nfeedback"| LOG
+    BROKER -.->|"live data\nfeedback"| ING
+    REGMOD -.->|"deploy updated\nmodels"| ENS
+    REGMOD -.->|"deploy updated\npolicy"| AGENT
+
+    %% Styling
+    classDef data fill:#1e3a5f,stroke:#5b9bd5,color:#ffffff
+    classDef unsup fill:#4a3265,stroke:#9b6dd0,color:#ffffff
+    classDef sup fill:#1f4d3a,stroke:#52b788,color:#ffffff
+    classDef rl fill:#5c3a1e,stroke:#e09f3e,color:#ffffff
+    classDef risk fill:#5f1e1e,stroke:#e05c5c,color:#ffffff
+    classDef mon fill:#3a3a3a,stroke:#a0a0a0,color:#ffffff
+
+    class MD,AD,ING,CLEAN,TSDB,FE,FS data
+    class REG,DIM,ANOM unsup
+    class GBM,SEQ,VOL,ENS sup
+    class STATE,AGENT,SIM,RWD rl
+    class RISK,OMS,EXEC,BROKER risk
+    class LOG,DRIFT,RETRAIN,REGMOD mon

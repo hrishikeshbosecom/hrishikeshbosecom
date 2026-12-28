@@ -1,0 +1,146 @@
+Business Context:
+
+Vehicle breakdowns and engine failures lead to significant financial losses for both individual owners and fleet operators. Unexpected engine failures can cause expensive repairs, operational downtime, and safety risks. Predictive maintenance in the automotive industry can help minimize these issues by leveraging sensor data to forecast potential failures before they occur. 
+
+Automobile manufacturers, fleet managers, and service providers aim to develop data-driven solutions to improve engine reliability and optimize maintenance schedules. By analyzing engine health parameters such as RPM, temperature, pressure, and other sensor readings, machine learning models can be trained to predict when an engine requires maintenance, allowing proactive intervention before a failure occurs. 
+
+The sensor values in the dataset are consistent with the operating parameters of larger and small engines commonly found in equipment like Vechiles, lawnmowers, portable generators, and compact machinery. Some engines operate at lower RPMs, pressures, and temperatures compared to larger automotive engines and vice versa. Therefore, the data is appropriate for developing predictive maintenance models tailored to large and small engine applications. 
+Objective:
+
+As a Data Scientist, your goal is to build a predictive maintenance model that can analyze historical and real-time engine sensor data to identify potential failures. The model should accurately classify whether an engine requires maintenance or is operating normally. 
+
+This solution will help:
+
+    Reduce unplanned breakdowns and costly repairs.
+    Improve vehicle performance and engine lifespan.
+    Optimize maintenance schedules to minimize downtime
+    Provide data-driven insights to manufacturers and fleet operators for better decision-making. 
+
+Approach:
+
+To achieve this objective, you will: 
+
+    Explore and preprocess the dataset, handling missing values, outliers, and sensor anomalies.
+    Perform exploratory data analysis (EDA) to identify patterns in engine health parameters.
+    Develop machine learning models (e.g., Decision Trees, Random Forest, XGBoost, or Deep Learning models) to predict engine failures.
+    Evaluate model performance using appropriate classification metrics such as accuracy, precision, recall, and F1-score.
+    Deploy the model in a real-time monitoring system to alert users about potential failures. 
+
+By implementing a robust predictive maintenance system, this solution can lead to significant cost savings and improved efficiency in the automotive sector.
+Data Description:
+
+    Engine_RPM: The number of revolutions per minute (RPM) of the engine, indicating engine speed. It is defined in Revolutions per Minute (RPM). 
+    Lub_Oil_Pressure: The pressure of the lubricating oil in the engine, essential for reducing friction and wear. It is defined in bar or kilopascals (kPa) 
+    Fuel_Pressure: The pressure at which fuel is supplied to the engine, critical for proper combustion. It is defined in bar or kilopascals (kPa) 
+    Coolant_Pressure: The pressure of the engine coolant, affecting engine temperature regulation. It is defined in bar or kilopascals (kPa) 
+    Lub_Oil_Temperature: The temperature of the lubricating oil, which impacts viscosity and engine performance. It is defined in degrees Celsius (°C) 
+    Coolant_Temperature: The temperature of the engine coolant, crucial for preventing overheating. It is defined in degrees Celsius (°C) 
+    Engine_Condition: A categorical or numerical label representing the health of the engine, potentially indicating normal operation or various levels of wear and failure risks. It is defined as a categorical variable (0/1) representing a state such as "0 = Off/False/Active" and "1 = On/True/Faulty"
+
+Evaluation Rubrics for Interim Report
+Section 	Description 	Points
+Data Registration 	- Create a master folder and a subfolder "data", and add the dataset CSV to it
+
+- Register the dataset with a validation script that checks the expected columns and prints a summary
+	6
+Exploratory Data Analysis 	- Data collection and background
+
+- Data overview 
+
+- Univariate analysis 
+
+- Bivariate analysis 
+
+- Multivariate analysis 
+
+- Insights/observations based on EDA
+	10
+Data Preparation 	- Load the dataset directly from the repository data folder.
+
+- Perform data cleaning and remove any unnecessary columns. 
+
+- Split the cleaned dataset into training and testing sets, and save them locally. 
+
+- Make the train and test splits available to the next job as a workflow artifact.
+	10
+Model Building with Experimentation Tracking 	- Load the train and test data from the workflow artifact
+
+- Define a model and parameters 
+
+- Tune the model with the defined parameters 
+
+- Log all the tuned parameters 
+
+- Evaluate the model performance 
+
+- Save the best model so the pipeline can commit it to the repository
+
+* The ML models to be built can be any of the following algorithms, such as Decision Tree, Bagging, Random Forest, AdaBoost, Gradient Boosting, and XGBoost
+	8
+Business Report Quality 	- Adhere to the business report checklist 	6
+Total 		40
+Evaluation Rubrics for Final Report
+Section 	Description 	Points
+Data Registration 	- Create a master folder and a subfolder "data", and add the dataset CSV to it
+
+- Register the dataset with a validation script that checks the expected columns and prints a summary
+	2
+Exploratory Data Analysis 	- Data collection and background
+
+- Data overview 
+
+- Univariate analysis 
+
+- Bivariate analysis 
+
+- Multivariate analysis 
+
+- Insights/observations based on EDA
+	3
+Data preparation 	- Load the dataset directly from the repository data folder.
+
+- Perform data cleaning and remove any unnecessary columns. 
+
+- Split the cleaned dataset into training and testing sets, and save them locally. 
+
+- Make the train and test splits available to the next job as a workflow artifact.
+	4
+Model Building with Experimentation Tracking 	- Load the train and test data from the workflow artifact
+
+- Define a model and parameters 
+
+- Tune the model with the defined parameters 
+
+- Log all the tuned parameters 
+
+- Evaluate the model performance 
+
+- Save the best model so the pipeline can commit it to the repository
+
+* The ML models to be built can be any of the following algorithms, such as Decision Tree, Bagging, Random Forest, AdaBoost, Gradient Boosting, and XGBoost
+	6
+Model Deployment 	- Create a Streamlit app that loads the model committed to the repository
+
+- Get the inputs and save them into a dataframe 
+
+- Define a dependencies file for the deployment 
+
+- Deploy the app on Streamlit Community Cloud
+	12
+Automated GitHub Actions Workflow 	- Create a pipeline.yml file in the GitHub repo
+
+- Define a YAML file and list all steps to execute each step of Machine Learning 
+
+- Push all files to GitHub 
+
+- Automate the end-to-end workflow 
+
+- Update the workflow to automatically push code updates to the main branch
+	15
+Output Evaluation 	- GitHub (link to repository, screenshot of folder structure and executed workflow)
+
+- Streamlit Community Cloud (link to the Streamlit app, screenshot of Streamlit app)
+	8
+Actionable Insights and Recommendations 	- Key takeaways for the business 	4
+Business Report Quality 	- Adhere to the business report checklist 	6
+Total 		60

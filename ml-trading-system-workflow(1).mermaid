@@ -1,0 +1,79 @@
+sequenceDiagram
+    autonumber
+    participant MKT as Market / Data Feeds
+    participant ING as Ingestion & Feature Store
+    participant UNS as Unsupervised Layer<br/>(Regime · Anomaly)
+    participant SUP as Supervised Layer<br/>(Prediction Ensemble)
+    participant RL as RL Agent<br/>(Decision Policy)
+    participant RISK as Risk Engine<br/>(Rule-Based)
+    participant EXE as Execution Engine
+    participant MON as Monitoring &<br/>Retraining
+
+    rect rgb(30, 58, 95)
+    note over MKT,ING: PHASE 1 — DATA (continuous, ms–sec latency)
+    MKT->>ING: Stream ticks, order book, news
+    ING->>ING: Clean, validate, compute features
+    end
+
+    rect rgb(74, 50, 101)
+    note over ING,UNS: PHASE 2 — MARKET CONTEXT
+    ING->>UNS: Latest feature vector
+    UNS->>UNS: Classify regime (trending / choppy / high-vol)
+    UNS->>UNS: Score anomaly level
+
+    alt Anomaly detected (flash crash, bad data)
+        UNS-->>RISK: HALT / de-risk signal (bypasses models)
+        RISK->>EXE: Cancel open orders, flatten or freeze
+        EXE-->>MON: Log incident
+    else Market normal
+        UNS->>SUP: Regime label + latent factors
+    end
+    end
+
+    rect rgb(31, 77, 58)
+    note over SUP: PHASE 3 — PREDICTION
+    SUP->>SUP: Run per-regime models (GBM, LSTM, vol)
+    SUP->>SUP: Ensemble + calibrate confidence
+    SUP->>RL: Predictions + confidence scores
+    end
+
+    rect rgb(92, 58, 30)
+    note over RL: PHASE 4 — DECISION
+    RL->>RL: Build state (predictions + regime<br/>+ portfolio + transaction costs)
+    RL->>RL: Policy outputs action<br/>(target position, entry/exit, size)
+    RL->>RISK: Proposed orders
+    end
+
+    rect rgb(95, 30, 30)
+    note over RISK,EXE: PHASE 5 — RISK GATE & EXECUTION
+    RISK->>RISK: Check limits: exposure, concentration,<br/>drawdown, stop-loss, kill switch
+
+    alt Orders pass all checks
+        RISK->>EXE: Approved (possibly resized) orders
+        EXE->>MKT: Route via TWAP/VWAP/smart routing
+        MKT-->>EXE: Fills + slippage
+        EXE-->>MON: Trade log + execution quality
+    else Orders breach a limit
+        RISK-->>RL: Reject / clip order
+        RISK-->>MON: Log violation
+    end
+    end
+
+    rect rgb(58, 58, 58)
+    note over MON,RL: PHASE 6 — FEEDBACK & RETRAINING (offline loop)
+    MON->>MON: P&L attribution, drift detection<br/>(feature shift, model decay)
+
+    loop Weekly — supervised models
+        MON->>SUP: Walk-forward retrain on fresh data
+        MON->>MON: Shadow test → canary → promote
+    end
+
+    loop Continuous — RL policy (in simulator only)
+        MON->>RL: Retrain policy in backtest env<br/>with updated market data
+        MON->>MON: Validate vs. live policy → promote if better
+    end
+
+    MON-->>UNS: Refit regime clusters (monthly / on drift)
+    end
+
+    note over MKT,MON: Live loop (Phases 1–5) repeats every decision interval (tick / minute / hour).<br/>Feedback loop (Phase 6) runs offline and never deploys without validation.

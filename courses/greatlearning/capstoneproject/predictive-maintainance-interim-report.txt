@@ -1,0 +1,100 @@
+Description
+
+Dear Participants,
+
+Please read the following instructions carefully and follow them while preparing and submitting your Interim Project Report.
+What to Submit? (2 files)
+
+    Interim Project Report (PDF): ML-focused report up to Experimentation Tracking.The PDF must present explanations, insights, observations, all relevant outputs (plots, tables) and their business implications. Avoid placing raw code inside the main body, code and raw outputs should go in the Appendix.
+    Python Notebook (HTML): The executed Python notebook corresponding to the Interim Project Report. The notebook must be run end-to-end so that all outputs (tables, charts, model training logs) appear correctly in the notebook. The notebook has to be converted into HTML format before submission (exported from the executed .ipynb). This file is required for vetting and verification of the report contents.
+
+Important Points for Evaluation
+
+    The Interim Project Report (PDF)is the primary artefact for evaluation. The clarity of business reasoning, quality of insights, reproducible visualizations, and interpretations will carry the main weight.
+
+    The HTML notebook is mandatory for verification. Failure to submit the HTML notebook will lead to ZERO marks in any sections that require code evidence or where the notebook is necessary for evaluation.
+
+    Any copied or plagiarised content will not be graded and will be awarded ZERO.
+
+Business Report: Standard Formatting & Quality Checks
+
+    All pages must be numbered.
+
+    Every table/figure/chart/graphic must have a figure/table number and a concise title.
+
+    Visualizations must be readable at normal magnification and add clear value to the report.
+
+    All axes, labels and legends must be legible.
+
+    Use clear headings and sub-headings for each section of the report listed above.
+
+    Keep the main body focused on business narrative, observations, and interpretations. Raw code must be placed in the Appendix.
+
+    Include a short Methodology subsection inside each technical section to summarise what was done (e.g., imputation approach, feature engineering, baseline model algorithm, etc.).
+
+Python Notebook: Requirements
+
+    The notebook must contain the code used to produce the results in the report.
+
+    Execute the entire notebook before exporting the notebook to HTML. The HTML file must display all outputs (no empty output cells for important steps).
+
+    Keep the code organized and commented so a reviewer can follow the steps.
+
+    If you use external resources (datasets, images), mention their source in the notebook with a short note.
+
+Appendix
+
+    Place all raw code, large tables, and full model logs/outputs in the Appendix of the PDF. If outputs are large, include a representative sample and reference the appendix section for full outputs.
+
+    The Appendix should also contain any additional checks, error analysis or intermediate experiments that support your interim findings.
+
+File Naming & Formats
+
+    Interim Project Report:<LearnerName>_<ProjectName>_InterimReport.pdf
+
+    Python Notebook (HTML):<LearnerName>_<ProjectName>_Notebook.html
+
+    Accepted formats: PDF for report, HTMLfor notebook. Keep file sizes reasonable.
+
+Submission and Deadlines
+
+    Submit both files together via the designated submission portal by the deadline.
+
+    Late submissions will not be accepted(post-deadline uploads will be rejected) - please ensure timely submission.
+
+    If you face technical issues during submission, contact the program office before the deadline with proof of the issue.
+
+Common Mistakes - Checklist before Submission
+
+Before submitting your interim project work, please review the checklist below to avoid common mistakes that may result in penalties or loss of marks:
+
+    Incomplete Sections: Ensure the report covers all rubric sections.
+
+    Unexecuted Notebook: Confirm that the Python notebook has been executed end-to-end before exporting to HTML. All cells must show outputs.
+
+    Missing Files: Submit both files - the PDF report and the HTML notebook - together. Missing either file will lead to ZERO marks.
+
+    Raw Code in Main Body: Avoid placing raw code in the main body of the report. Code and raw outputs should go in the Appendix.
+
+    Unreadable Visuals: Check that all figures, charts, and tables are clearly labelled, legible, and properly numbered/titled.
+
+    Incorrect File Naming: Follow the required naming convention for both files.
+
+    Plagiarism: Do not copy text, code, or visuals from other sources without citation. Plagiarism will lead to ZERO marks.
+
+    Unclear Business Insights: Ensure each analysis is linked to business implications, not just technical outputs.
+
+    Formatting Issues: Verify page numbers, headings, figure titles, and legend clarity.
+
+    Late Submission: Submit on time - late submissions will not be accepted.
+
+If you face any issues during submission or have any questions, please reach out to your Program Manager for assistance.
+
+Regards,
+Program Office
+Rubric
+CriteriaData Registration: create a master folder and a subfolder "data"; add the dataset CSV to the data subfolder; register the dataset with a validation script that checks the expected columns and prints a summary.Points6
+CriteriaExploratory Data Analysis: include data collection and background, data overview, univariate analysis, bivariate analysis, multivariate analysis, and insights or observations based on the EDA.Points10
+CriteriaData Preparation: load the dataset directly from the repository data folder; perform data cleaning and remove any unnecessary columns; split the cleaned dataset into training and testing sets and save them locally; make the train and test splits available to the next job as a workflow artifact.Points10
+CriteriaModel Building with Experimentation Tracking: load the train and test data from the workflow artifact; define a model and parameters; tune the model with the defined parameters; log all tuned parameters; evaluate model performance; save the best model so the pipeline can commit it to the repository. The model may use algorithms such as Decision Tree, Bagging, Random Forest, AdaBoost, Gradient Boosting, or XGBoost.Points8
+CriteriaBusiness Report Quality: adhere to the business report checklist, including completeness of sections, executed notebook evidence, submission of both required files, no raw code in the main body, readable and properly numbered visuals, correct file naming, proper citation to avoid plagiarism, clear business insights, required formatting elements, and on-time submission.Points6

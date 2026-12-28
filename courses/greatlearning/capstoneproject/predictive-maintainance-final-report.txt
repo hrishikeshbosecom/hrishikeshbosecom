@@ -1,0 +1,101 @@
+[200~
+
+Dear Participants,
+
+Please read the following instructions carefully and follow them while preparing and submitting your Final Project Report.
+What to Submit? (2 files)
+
+    Final Project Report (PDF): ML Deployment & Automation-focused report.The PDF must present explanations, outputs (screenshots, workflow diagrams, evaluation metrics), and business implications. Raw code and detailed outputs should be included in the Appendix.
+
+    Python Notebook (HTML): The executed Python notebook corresponding to the Final Project Report. The notebook must be run end-to-end so that all outputs (tables, charts, model training logs, hyperparameter tuning results, and final model outputs) appear correctly in the notebook. The notebook has to be converted into HTML format before submission (exported from the executed .ipynb). This file is required for vetting and verification of the report contents.
+    Important Points for Evaluation
+
+        The Final Project Report (PDF) is the primary artefact for evaluation. The clarity of business reasoning, depth of insights, model experimentation, and actionable recommendations will carry the main weight.
+
+        The HTML notebook is mandatory for verification. Failure to submit the HTML notebook will lead to ZERO marks in sections where code evidence is required.
+
+        Any copied or plagiarised content will not be graded and will be awarded ZERO.
+    Business Report: Standard Formatting & Quality Checks
+
+        All pages must be numbered.
+
+        Try to keep the business report under 25 pages.
+
+        Every table/figure/chart/graphic must have a figure/table number and a concise title.
+
+        Visualizations must be readable at normal magnification and add clear value to the report.
+
+        All axes, labels and legends must be legible.
+
+        Use clear headings and sub-headings for each section listed above.
+
+        Keep the main body focused on business narrative, observations, and interpretations. Raw code must be placed in the Appendix.
+
+        Include a short Methodology subsection inside each technical section to summarise what was done (e.g., feature engineering, algorithms tried, hyperparameter tuning methods, model comparison approach).
+    Python Notebook: Requirements
+
+        The notebook must contain the code used to produce the results in the report.
+
+        Execute the entire notebook before exporting to HTML. The HTML file must display all outputs (no empty output cells).
+
+        Keep the code organized and commented so a reviewer can follow the steps.
+
+        If you use external resources (datasets, images, pre-trained models), mention their source in the notebook with a short note.
+    Appendix
+
+        Place all raw code, large tables, hyperparameter tuning logs, and full model outputs in the Appendix of the PDF. If outputs are large, include a representative sample and reference the executed HTML notebook for full outputs.
+
+        The Appendix should also contain additional experiments, error analysis, or diagnostic checks that support your findings.
+    File Naming & Formats
+
+        Final Project Report:<LearnerName>_<ProjectName>_FinalReport.pdf
+
+        Python Notebook (HTML):<LearnerName>_<ProjectName>_Notebook.html
+
+        Accepted formats: PDF for report, HTML for notebook. Keep file sizes reasonable.
+    Submission and Deadlines
+
+        Submit both files together via the designated submission portal by the deadline.
+
+        Late submissions will not be accepted(post-deadline uploads will be rejected).
+
+        If you face technical issues during submission, contact the program office before the deadline with proof of the issue.
+    Common Mistakes - Checklist before Submission
+
+    Before submitting your final project work, please review this checklist to avoid common mistakes:
+
+        Incomplete Sections: Ensure the report covers all rubric sections.
+
+        Unexecuted Notebook: Confirm the notebook has been executed end-to-end before exporting to HTML.
+
+        Missing Files: Submit both the PDF report and the HTML notebook together.
+
+        Raw Code in Main Body: Place raw code in the Appendix, not the main body.
+
+        Unreadable Visuals: Ensure figures, charts, and tables are properly titled, labelled, and legible.
+
+        Incorrect File Naming: Follow the naming convention for both files.
+
+        Plagiarism: Ensure all content is original or properly cited.
+
+        Unclear Insights: Link analysis and results to clear business implications.
+
+        Formatting Issues: Check page numbers, headings, figure/table titles, and legend clarity.
+
+        Late Submission: Submit on time - late submissions will not be accepted.
+
+    If you face any issues during submission or have questions, please reach out to your Program Manager for assistance.
+
+    Regards,
+    Program Office
+
+Rubric
+CriteriaData Registration: Create a master folder and a subfolder "data", add the dataset CSV to it, and register the dataset with a validation script that checks the expected columns and prints a summary.Points2
+CriteriaExploratory Data Analysis: Include data collection and background, data overview, univariate analysis, bivariate analysis, multivariate analysis, and insights or observations based on EDA.Points3
+CriteriaData preparation: Load the dataset directly from the repository data folder, perform data cleaning and remove any unnecessary columns, split the cleaned dataset into training and testing sets and save them locally, and make the train and test splits available to the next job as a workflow artifact.Points4
+CriteriaModel Building with Experimentation Tracking: Load the train and test data from the workflow artifact, define a model and parameters, tune the model with the defined parameters, log all the tuned parameters, evaluate the model performance, and save the best model so the pipeline can commit it to the repository. The ML model may use algorithms such as Decision Tree, Bagging, Random Forest, AdaBoost, Gradient Boosting, or XGBoost.Points6
+CriteriaModel Deployment: Create a Streamlit app that loads the model committed to the repository, get the inputs and save them into a dataframe, define a dependencies file for the deployment, and deploy the app on Streamlit Community Cloud.Points12
+CriteriaAutomated Github Actions Workflow: Create a pipeline.yml file in the GitHub repo, define a YAML file and list all steps to execute each step of machine learning, push all files to GitHub, automate the end-to-end workflow, and update the workflow to automatically push code updates to the main branch.Points15
+CriteriaOutput Evaluation: Provide GitHub evidence including a link to the repository and a screenshot of the folder structure and executed workflow, and provide Streamlit Community Cloud evidence including a link to the Streamlit app and a screenshot of the Streamlit app.Points8
+CriteriaActionable Insights and Recommendations: Present key takeaways for the business.Points4
+CriteriaBusiness Report Quality: Adhere to the business report checklist.Points6
